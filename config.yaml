@@ -1,0 +1,150 @@
+# Data Processing Utilities - Configuration Template
+# Copy this file and customize for your specific project needs
+
+# Data Cleaner Settings
+data_cleaner:
+  # Default columns to check for duplicates (leave empty to check all columns)
+  duplicate_key_fields: []
+
+  # Text standardization options
+  text_standardization:
+    trim_whitespace: true
+    fix_capitalization: "title"  # Options: title, upper, lower, proper, none
+    remove_special_chars: false
+    special_chars_to_keep: "-_@."
+
+  # Date format standardization
+  date_formatting:
+    enabled: true
+    input_formats:
+      - "%m/%d/%Y"
+      - "%Y-%m-%d"
+      - "%d-%m-%Y"
+      - "%m-%d-%Y"
+    output_format: "%Y-%m-%d"
+
+  # Phone number formatting
+  phone_formatting:
+    enabled: true
+    country_code: "US"  # US, UK, etc.
+    output_format: "(XXX) XXX-XXXX"  # For US numbers
+
+  # Currency formatting
+  currency_formatting:
+    enabled: true
+    remove_symbols: true
+    decimal_places: 2
+
+  # Missing data handling
+  missing_data:
+    required_fields: []  # List of column names that cannot be empty
+    fill_strategy: "flag"  # Options: flag, remove, fill_default
+    default_fill_value: "N/A"
+
+  # Output settings
+  output:
+    generate_report: true
+    report_format: "excel"  # Options: excel, csv, json
+    backup_original: true
+
+# Data Validator Settings
+data_validator:
+  # Field validations
+  validations:
+    email_fields: []  # List of column names containing emails
+    phone_fields: []  # List of column names containing phone numbers
+    url_fields: []    # List of column names containing URLs
+    date_fields: []   # List of column names containing dates
+
+  # Custom validation rules
+  custom_rules: {}
+    # Example:
+    # age:
+    #   type: "range"
+    #   min: 0
+    #   max: 120
+    # status:
+    #   type: "allowed_list"
+    #   values: ["active", "inactive", "pending"]
+    # product_code:
+    #   type: "regex"
+    #   pattern: "^[A-Z]{3}-\\d{4}$"
+
+  # Required fields (cannot be null/empty)
+  required_fields: []
+
+  # Data type validations
+  type_validations: {}
+    # Example:
+    # quantity:
+    #   type: "integer"
+    # price:
+    #   type: "float"
+    # active:
+    #   type: "boolean"
+
+  # Output settings
+  output:
+    error_report_format: "excel"  # Options: excel, csv, json
+    include_valid_rows: false
+    max_errors_per_field: 100
+
+# Data Merger Settings
+data_merger:
+  # Merge configuration
+  merge:
+    key_fields: []  # Fields to merge on
+    join_type: "inner"  # Options: inner, outer, left, right
+    conflict_strategy: "keep_first"  # Options: keep_first, keep_last, flag, custom
+
+  # Fuzzy matching settings
+  fuzzy_matching:
+    enabled: false
+    fields: []  # Fields to apply fuzzy matching on
+    threshold: 0.85  # Similarity threshold (0-1)
+    algorithm: "token_sort_ratio"  # Options: ratio, partial_ratio, token_sort_ratio
+
+  # Output settings
+  output:
+    generate_report: true
+    report_format: "excel"
+    include_source_info: true  # Add column indicating source file
+
+# File Renamer Settings
+file_renamer:
+  # Renaming pattern
+  pattern:
+    prefix: ""
+    suffix: ""
+    use_sequential: false
+    sequential_start: 1
+    sequential_padding: 3  # Number of digits (e.g., 001, 002)
+    use_date: false
+    date_format: "%Y%m%d"
+    date_source: "modified"  # Options: created, modified, current
+    custom_pattern: "{original}"  # Use {original}, {date}, {seq}, {ext}
+
+  # Metadata extraction
+  metadata:
+    extract_to_spreadsheet: false
+    output_file: "file_metadata.xlsx"
+    extract_patterns: {}
+      # Example:
+      # invoice_number:
+      #   pattern: "INV-(\\d+)"
+      #   group: 1
+
+  # Safety settings
+  safety:
+    preview_mode: true  # Always preview before actual rename
+    create_backup_list: true
+    avoid_overwrite: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "detailed"  # Options: simple, detailed
+  output:
+    console: true
+    file: true
+    log_file: "data_processing.log"

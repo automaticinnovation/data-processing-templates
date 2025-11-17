@@ -1,0 +1,120 @@
+# Example Configuration File
+# Copy this to config.yaml and customize for your project
+
+# Data Cleaner Settings
+data_cleaner:
+  # Columns to check for duplicates (empty = check all columns)
+  duplicate_key_fields: ["email"]
+
+  # Text standardization options
+  text_standardization:
+    trim_whitespace: true
+    fix_capitalization: "title"  # title, upper, lower, proper, none
+    remove_special_chars: false
+    special_chars_to_keep: "-_@."
+
+  # Date formatting
+  date_formatting:
+    enabled: true
+    input_formats:
+      - "%m/%d/%Y"
+      - "%Y-%m-%d"
+      - "%d-%m-%Y"
+    output_format: "%Y-%m-%d"
+
+  # Phone number formatting
+  phone_formatting:
+    enabled: true
+    country_code: "US"
+
+  # Currency formatting
+  currency_formatting:
+    enabled: true
+    decimal_places: 2
+
+  # Missing data handling
+  missing_data:
+    required_fields: ["name", "email"]
+    fill_strategy: "flag"  # flag, remove, fill_default
+    default_fill_value: "N/A"
+
+# Data Validator Settings
+data_validator:
+  # Required fields (cannot be empty)
+  required_fields: ["name", "email"]
+
+  # Field type validations
+  validations:
+    email_fields: ["email", "contact_email"]
+    phone_fields: ["phone", "mobile"]
+    url_fields: ["website"]
+    date_fields: ["created_date"]
+
+  # Custom validation rules
+  custom_rules:
+    age:
+      type: "range"
+      min: 18
+      max: 100
+    status:
+      type: "allowed_list"
+      values: ["active", "inactive", "pending"]
+    product_code:
+      type: "regex"
+      pattern: "^[A-Z]{2,3}-\\d{4}$"
+
+  # Data type validations
+  type_validations:
+    quantity:
+      type: "integer"
+    price:
+      type: "float"
+
+# Data Merger Settings
+data_merger:
+  merge:
+    key_fields: ["id"]
+    join_type: "inner"  # inner, outer, left, right
+    conflict_strategy: "keep_first"  # keep_first, keep_last, flag
+
+  # Fuzzy matching for inexact matches
+  fuzzy_matching:
+    enabled: false
+    fields: ["name", "company"]
+    threshold: 0.85
+    algorithm: "token_sort_ratio"
+
+  output:
+    generate_report: true
+    include_source_info: true
+
+# File Renamer Settings
+file_renamer:
+  pattern:
+    prefix: ""
+    suffix: ""
+    use_sequential: true
+    sequential_start: 1
+    sequential_padding: 3
+    use_date: false
+    date_format: "%Y%m%d"
+    date_source: "modified"
+    custom_pattern: "{original}"
+
+  metadata:
+    extract_to_spreadsheet: false
+    output_file: "file_metadata.xlsx"
+
+  safety:
+    preview_mode: true
+    create_backup_list: true
+    avoid_overwrite: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "detailed"  # simple, detailed
+  output:
+    console: true
+    file: true
+    log_file: "data_processing.log"

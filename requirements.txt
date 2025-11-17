@@ -1,0 +1,25 @@
+# Data Processing Utilities - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core data manipulation
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0  # For Excel file support
+
+# Data validation
+email-validator>=2.0.0
+phonenumbers>=8.13.0
+
+# Fuzzy matching for data merging
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.21.0  # Optional but recommended for faster fuzzy matching
+
+# Configuration
+PyYAML>=6.0
+
+# Date/time handling (usually included with Python)
+python-dateutil>=2.8.0
+
+# Optional: Additional utilities
+# xlrd>=2.0.0  # For reading older .xls files
+# xlsxwriter>=3.1.0  # Alternative Excel writer
